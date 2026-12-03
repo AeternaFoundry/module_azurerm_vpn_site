@@ -58,6 +58,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.vpn_sites : (
+        can(regex("^[^'<>%&:?/+]+$", v.name))
+      )
+    ])
+    error_message = "The value must not contain characters from '<>%&:?/+."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vpn_sites : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -78,6 +86,14 @@ EOT
       )
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vpn_sites : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
   }
   validation {
     condition = alltrue([
@@ -143,6 +159,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
