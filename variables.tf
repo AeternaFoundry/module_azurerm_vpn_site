@@ -25,6 +25,11 @@ Optional:
             - allow_endpoint_enabled (optional)
             - default_endpoint_enabled (optional)
             - optimize_endpoint_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -53,6 +58,12 @@ EOT
         default_endpoint_enabled  = optional(bool)
         optimize_endpoint_enabled = optional(bool)
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
