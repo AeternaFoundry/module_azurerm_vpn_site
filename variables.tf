@@ -109,6 +109,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.vpn_sites : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vpn_sites : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.virtual_wan_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vpn_sites : (
         v.device_vendor == null || (length(v.device_vendor) > 0)
       )
     ])
@@ -170,6 +186,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
